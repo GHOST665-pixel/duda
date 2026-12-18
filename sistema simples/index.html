@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7f5">
+  <meta name="description" content="Compare como o mesmo emoji aparece no Android e no iPhone. Busque, amplie e baixe a comparação.">
+  <title>Lado a lado — Comparador de emojis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b2821'/%3E%3Ccircle cx='23' cy='32' r='13' fill='%234cc38a'/%3E%3Crect x='32' y='19' width='18' height='26' rx='9' fill='%237c9ef8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#comparador">Ir para o comparador</a>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Lado a lado, início">
+      <svg class="brand-symbol" viewBox="0 0 48 36" aria-hidden="true">
+        <rect x="1" y="5" width="27" height="27" rx="13.5" fill="#188a52"/>
+        <rect x="20" y="1" width="27" height="31" rx="13.5" fill="#3569d4" fill-opacity=".9"/>
+        <path d="M20.5 16.5 27 23M27 16.5 20.5 23" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Lado a lado<small>comparador de emojis</small></span>
+    </a>
+    <button class="help-button" id="help-open" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 0 1 4.45.8c0 1.7-2.25 1.85-2.25 3.2M12 16.5h.01"/></svg>
+      Como usar
+    </button>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Um emoji,<br>dois jeitos de ver.</h1>
+      <p>Compare os desenhos do Android e do iPhone antes de enviar.</p>
+    </section>
+
+    <section class="comparator" id="comparador" aria-label="Comparador de emojis">
+      <div class="search-row">
+        <div class="search-control">
+          <label for="emoji-search">Busque ou cole um emoji</label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+            <input id="emoji-search" type="search" placeholder="Ex.: feliz, coração ou 😂" autocomplete="off" spellcheck="false" aria-controls="emoji-grid">
+            <button class="clear-search" id="clear-search" type="button" aria-label="Limpar busca" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="random-button" id="random-emoji" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          Surpreenda-me
+        </button>
+      </div>
+
+      <div class="selection-heading">
+        <div>
+          <span class="selection-label">Você está comparando</span>
+          <h2 id="emoji-name">Rosto sorridente</h2>
+        </div>
+        <code id="emoji-code">U+1F600</code>
+      </div>
+
+      <div class="comparison-stage" id="comparison-stage">
+        <article class="platform platform-android" aria-labelledby="android-title">
+          <header class="platform-header">
+            <span class="platform-dot" aria-hidden="true"></span>
+            <h3 id="android-title">Android</h3>
+            <span class="platform-maker">Google</span>
+          </header>
+          <div class="emoji-canvas">
+            <img class="emoji-image" id="android-image" src="https://cdn.jsdelivr.net/npm/emoji-datasource-google@15.1.2/img/google/64/1f600.png" alt="Rosto sorridente no Android" width="180" height="180" draggable="false">
+            <span class="emoji-fallback" id="android-fallback" aria-hidden="true" hidden>😀</span>
+          </div>
+          <p class="platform-note" id="android-note">Desenho usado no Android</p>
+        </article>
+
+        <div class="difference-mark" aria-hidden="true">≠</div>
+
+        <article class="platform platform-apple" aria-labelledby="iphone-title">
+          <header class="platform-header">
+            <span class="platform-dot" aria-hidden="true"></span>
+            <h3 id="iphone-title">iPhone</h3>
+            <span class="platform-maker">Apple</span>
+          </header>
+          <div class="emoji-canvas">
+            <img class="emoji-image" id="apple-image" src="https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/1f600.png" alt="Rosto sorridente no iPhone" width="180" height="180" draggable="false">
+            <span class="emoji-fallback" id="apple-fallback" aria-hidden="true" hidden>😀</span>
+          </div>
+          <p class="platform-note" id="apple-note">Desenho usado no iPhone</p>
+        </article>
+      </div>
+
+      <div class="compare-actions">
+        <div class="zoom-control">
+          <label for="emoji-size">Tamanho</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4M8 10.5h5M10.5 8v5"/></svg>
+          <input id="emoji-size" type="range" min="88" max="216" step="8" value="176" aria-valuetext="176 pixels">
+          <output id="size-output" for="emoji-size">176 px</output>
+        </div>
+        <div class="action-buttons">
+          <button class="copy-button" id="copy-emoji" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
+            Copiar emoji
+          </button>
+          <button class="download-button" id="download-comparison" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            <span>Baixar comparação</span>
+          </button>
+        </div>
+      </div>
+      <p class="sr-only" id="comparison-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="picker" id="escolher" aria-labelledby="picker-title">
+      <div class="picker-heading">
+        <div>
+          <h2 id="picker-title">Escolha outro emoji</h2>
+          <p>Toque em um emoji para trocar a comparação.</p>
+        </div>
+        <span class="result-count" id="result-count" aria-live="polite"></span>
+      </div>
+
+      <div class="categories" role="group" aria-label="Filtrar por categoria">
+        <button type="button" class="category is-active" data-category="all" aria-pressed="true">Todos</button>
+        <button type="button" class="category" data-category="smileys" aria-pressed="false">Sorrisos</button>
+        <button type="button" class="category" data-category="gestures" aria-pressed="false">Gestos</button>
+        <button type="button" class="category" data-category="hearts" aria-pressed="false">Corações</button>
+        <button type="button" class="category" data-category="objects" aria-pressed="false">Objetos</button>
+        <button type="button" class="category" data-category="nature" aria-pressed="false">Natureza</button>
+        <button type="button" class="category" data-category="food" aria-pressed="false">Comidas</button>
+      </div>
+
+      <div class="emoji-grid" id="emoji-grid" aria-label="Emojis disponíveis"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <span aria-hidden="true">¯\_(ツ)_/¯</span>
+        <h3>Nenhum emoji encontrado</h3>
+        <p>Tente outro nome ou cole o emoji diretamente na busca.</p>
+        <button type="button" id="empty-clear">Limpar busca</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>As versões do sistema também podem mudar os desenhos. Aqui você vê o padrão Emoji 15.1.</p>
+    <p>Imagens de Apple e Google reunidas pelo projeto <a href="https://github.com/iamcal/emoji-data" target="_blank" rel="noopener noreferrer">Emoji Data</a>.</p>
+  </footer>
+
+  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+    <button class="dialog-close" id="help-close" type="button" aria-label="Fechar ajuda">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <h2 id="help-title">Comparar é rapidinho</h2>
+    <ol>
+      <li><span>1</span><div><strong>Escolha</strong><p>Busque por nome, cole um emoji ou selecione um da lista.</p></div></li>
+      <li><span>2</span><div><strong>Compare</strong><p>Veja as artes do Google e da Apple. Use o controle para ampliar.</p></div></li>
+      <li><span>3</span><div><strong>Compartilhe</strong><p>Copie o emoji ou baixe a comparação em uma imagem PNG.</p></div></li>
+    </ol>
+    <p class="dialog-note">É necessário estar conectado à internet para carregar os desenhos.</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
